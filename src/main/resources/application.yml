@@ -1,0 +1,13 @@
+spring:
+  application:
+    name: pricewatch
+  datasource:
+    url: jdbc:oracle:thin:@localhost:1521/FREEPDB1
+    username: pricewatch
+    password: ${DB_PASSWORD:pricewatch}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
