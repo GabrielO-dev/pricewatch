@@ -1,10 +1,12 @@
 spring:
   application:
     name: pricewatch
+  config:
+    import: optional:file:.env[.properties]
   datasource:
     url: jdbc:oracle:thin:@localhost:1521/FREEPDB1
-    username: pricewatch
-    password: ${DB_PASSWORD:pricewatch}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
   jpa:
     hibernate:
       ddl-auto: validate

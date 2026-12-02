@@ -3,13 +3,13 @@ services:
     image: gvenzl/oracle-free:23-slim-faststart
     container_name: pricewatch-oracle
     ports:
-      - "1521:1521"
+      - "127.0.0.1:1521:1521"
     environment:
-      ORACLE_PASSWORD: admin123          # hasło administratora (SYS/SYSTEM)
-      APP_USER: pricewatch               # użytkownik aplikacji = jej schemat
-      APP_USER_PASSWORD: pricewatch
+      ORACLE_PASSWORD: ${ORACLE_PASSWORD}
+      APP_USER: ${DB_USERNAME}
+      APP_USER_PASSWORD: ${DB_PASSWORD}
     volumes:
-      - oracle-data:/opt/oracle/oradata  # dane przetrwają restart kontenera
+      - oracle-data:/opt/oracle/oradata
 
 volumes:
   oracle-data:

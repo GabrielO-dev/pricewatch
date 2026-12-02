@@ -1,10 +1,22 @@
+### Secrets ###
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+application-local.yml
+application-local.properties
+
+### Maven ###
 HELP.md
 target/
 .mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
 
-### STS ###
+### STS (Eclipse ze Springiem) ###
 .apt_generated
 .classpath
 .factorypath
@@ -18,6 +30,9 @@ target/
 *.iws
 *.iml
 *.ipr
+out/
+!**/src/main/**/out/
+!**/src/test/**/out/
 
 ### NetBeans ###
 /nbproject/private/
@@ -31,3 +46,13 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### System ###
+.DS_Store
+Thumbs.db
+
+### Logi i pliki tymczasowe ###
+*.log
+logs/
+tmp/
+*.tmp
