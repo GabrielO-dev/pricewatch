@@ -1,5 +1,7 @@
 package pl.pricewatch.store;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,6 +17,7 @@ import pl.pricewatch.store.dto.StoreResponse;
 import java.net.URI;
 import java.util.List;
 
+@Tag(name = "Stores", description = "Online stores monitored by PriceWatch")
 @RestController
 @RequestMapping("/api/stores")
 public class StoreController {
@@ -25,6 +28,7 @@ public class StoreController {
         this.storeService = storeService;
     }
 
+    @Operation(summary = "Add a new store")
     @PostMapping
     public ResponseEntity<StoreResponse> create(@Valid @RequestBody CreateStoreRequest request) {
         StoreResponse created = storeService.create(request);
@@ -35,11 +39,13 @@ public class StoreController {
         return ResponseEntity.created(location).body(created);
     }
 
+    @Operation(summary = "List all stores")
     @GetMapping
     public List<StoreResponse> findAll() {
         return storeService.findAll();
     }
 
+    @Operation(summary = "Get store by id")
     @GetMapping("/{id}")
     public StoreResponse findById(@PathVariable Long id) {
         return storeService.findById(id);
