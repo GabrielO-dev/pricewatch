@@ -7,12 +7,14 @@ import org.testcontainers.oracle.OracleContainer;
 import org.testcontainers.utility.DockerImageName;
 
 @TestConfiguration(proxyBeanMethods = false)
-class TestcontainersConfiguration {
+public class TestcontainersConfiguration {
+
+    private static final OracleContainer ORACLE =
+            new OracleContainer(DockerImageName.parse("gvenzl/oracle-free:23-slim-faststart"));
 
     @Bean
     @ServiceConnection
     OracleContainer oracleFreeContainer() {
-        return new OracleContainer(DockerImageName.parse("gvenzl/oracle-free:23-slim-faststart"));
+        return ORACLE;
     }
-
 }
