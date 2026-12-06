@@ -24,7 +24,7 @@ public class Store {
     private LocalDateTime createdAt;
 
     protected Store() {
-        // wymagany przez JPA
+
     }
 
     public Store(String name, String baseUrl) {
