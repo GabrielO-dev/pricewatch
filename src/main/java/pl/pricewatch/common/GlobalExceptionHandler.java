@@ -11,6 +11,9 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
+import pl.pricewatch.product.InvalidProductUrlException;
+import pl.pricewatch.product.ProductAlreadyExistsException;
+import pl.pricewatch.product.ProductNotFoundException;
 import pl.pricewatch.store.StoreAlreadyExistsException;
 import pl.pricewatch.store.StoreNotFoundException;
 
@@ -32,6 +35,27 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     public ProblemDetail handleStoreAlreadyExists(StoreAlreadyExistsException ex) {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
         problem.setTitle("Store already exists");
+        return problem;
+    }
+
+    @ExceptionHandler(ProductNotFoundException.class)
+    public ProblemDetail handleProductNotFound(ProductNotFoundException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
+        problem.setTitle("Product not found");
+        return problem;
+    }
+
+    @ExceptionHandler(ProductAlreadyExistsException.class)
+    public ProblemDetail handleProductAlreadyExists(ProductAlreadyExistsException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
+        problem.setTitle("Product already exists");
+        return problem;
+    }
+
+    @ExceptionHandler(InvalidProductUrlException.class)
+    public ProblemDetail handleInvalidProductUrl(InvalidProductUrlException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex.getMessage());
+        problem.setTitle("Invalid product URL");
         return problem;
     }
 
