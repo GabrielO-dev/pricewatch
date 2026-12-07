@@ -62,7 +62,7 @@ public class Product {
         return url;
     }
 
-    public Boolean getActive() {
+    public Boolean isActive() {
         return active;
     }
 
