@@ -35,7 +35,7 @@ public class Product {
 
     protected Product() {}
 
-    public Product(Store store, String name, String description) {
+    public Product(Store store, String name, String url) {
         this.store = store;
         this.name = name;
         this.url = url;
