@@ -13,3 +13,8 @@ spring:
     open-in-view: false
   flyway:
     enabled: true
+
+pricewatch:
+  scraper:
+    timeout: 10s
+    user-agent: "PriceWatch/0.2 (+https://github.com/GabrielO-dev/pricewatch)"
