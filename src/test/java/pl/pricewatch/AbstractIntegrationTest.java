@@ -12,7 +12,7 @@ import pl.pricewatch.store.StoreRepository;
 
 @SpringBootTest
 @AutoConfigureMockMvc
-@Import(TestcontainersConfiguration.class)
+@Import({TestcontainersConfiguration.class, TestScraperConfiguration.class})
 public abstract class AbstractIntegrationTest {
 
     @Autowired
