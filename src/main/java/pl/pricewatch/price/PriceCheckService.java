@@ -13,6 +13,7 @@ import pl.pricewatch.scraper.ScrapedPrice;
 
 import java.time.Clock;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Service
 public class PriceCheckService {
@@ -56,5 +57,27 @@ public class PriceCheckService {
                 product.getId(), product.getName(), scraped.amount(), scraped.currency());
 
         return PriceHistoryResponse.from(saved);
+    }
+
+    public PriceCheckSummary checkAllActivePrices() {
+        List<Product> products = productRepository.findAllByActiveTrue();
+        log.info("Scheduled price check started for {} active products", products.size());
+
+        int checked = 0;
+        int failed = 0;
+        for (Product product : products) {
+            try {
+                checkPrice(product.getId());
+                checked++;
+            } catch (RuntimeException e) {
+                failed++;
+                log.warn("Price check failed for product {} ({}): {}",
+                        product.getId(), product.getName(), e.getMessage());
+            }
+        }
+
+        PriceCheckSummary summary = new PriceCheckSummary(checked, failed);
+        log.info("Scheduled price check finished: {} checked, {} failed", summary.checked(), summary.failed());
+        return summary;
     }
 }

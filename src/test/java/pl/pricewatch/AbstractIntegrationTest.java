@@ -5,6 +5,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.context.annotation.Import;
+import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
 import pl.pricewatch.price.PriceHistoryRepository;
 import pl.pricewatch.product.ProductRepository;
@@ -13,6 +14,7 @@ import pl.pricewatch.store.StoreRepository;
 @SpringBootTest
 @AutoConfigureMockMvc
 @Import({TestcontainersConfiguration.class, TestScraperConfiguration.class})
+@TestPropertySource(properties = "pricewatch.price-check.enabled=false")
 public abstract class AbstractIntegrationTest {
 
     @Autowired
