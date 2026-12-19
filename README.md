@@ -4,7 +4,7 @@
 
 Backend application that monitors product prices in online stores and notifies when a price drops below a target.
 
-> **Status:** v0.1 – foundation (stores REST API, database, CI). Price scraping and alerts are coming in v0.2 and v0.3.
+> **Status:** v0.2 – prices: price scraping, scheduled checks every 6 hours and price history. Price alerts are coming in v0.3.
 
 ## Tech stack
 
@@ -14,6 +14,7 @@ Backend application that monitors product prices in online stores and notifies w
 - springdoc-openapi – Swagger UI
 - JUnit 5, MockMvc, Testcontainers – integration tests on a real Oracle instance
 - GitHub Actions – CI on every pull request
+- jsoup – HTML parsing (price extraction from schema.org and Open Graph tags)
 
 ## Getting started
 
@@ -50,12 +51,18 @@ API documentation: http://localhost:8080/swagger-ui.html
 | `POST` | `/api/stores` | Add a store |
 | `GET` | `/api/stores` | List stores |
 | `GET` | `/api/stores/{id}` | Get a store by id |
+| `POST` | `/api/products` | Add a product to a store |
+| `GET` | `/api/products` | List active products |
+| `GET` | `/api/products/{id}` | Get a product by id |
+| `DELETE` | `/api/products/{id}` | Deactivate a product |
+| `POST` | `/api/products/{id}/price-checks` | Check the current price and save it |
+| `GET` | `/api/products/{id}/prices?days=30` | Price history with current and lowest price |
 
 Errors are returned as [Problem Details (RFC 9457)](https://www.rfc-editor.org/rfc/rfc9457): `400` validation, `404` not found, `409` duplicate.
 
 ## Roadmap
 
 - [x] **v0.1** – foundation: database, migrations, stores API, tests, CI
-- [ ] **v0.2** – price scraping and price history
+- [x] **v0.2** – price scraping, scheduled price checks and price history
 - [ ] **v0.3** – price alerts and Discord notifications
 - [ ] **v0.4** – containerized application (Dockerfile, full docker compose)
