@@ -7,6 +7,7 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.context.annotation.Import;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.web.servlet.MockMvc;
+import pl.pricewatch.alert.PriceAlertRepository;
 import pl.pricewatch.price.PriceHistoryRepository;
 import pl.pricewatch.product.ProductRepository;
 import pl.pricewatch.store.StoreRepository;
@@ -29,8 +30,12 @@ public abstract class AbstractIntegrationTest {
     @Autowired
     protected PriceHistoryRepository priceHistoryRepository;
 
+    @Autowired
+    protected PriceAlertRepository priceAlertRepository;
+
     @BeforeEach
     void cleanDatabase() {
+        priceAlertRepository.deleteAll();
         priceHistoryRepository.deleteAll();
         productRepository.deleteAll();
         storeRepository.deleteAll();
