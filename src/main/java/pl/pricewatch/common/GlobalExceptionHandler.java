@@ -13,6 +13,8 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
+import pl.pricewatch.alert.PriceAlertAlreadyExistsException;
+import pl.pricewatch.alert.PriceAlertNotFoundException;
 import pl.pricewatch.price.PriceNotFoundException;
 import pl.pricewatch.product.InvalidProductUrlException;
 import pl.pricewatch.product.ProductAlreadyExistsException;
@@ -86,6 +88,20 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         ProblemDetail problem = ProblemDetail.forStatusAndDetail(
                 HttpStatus.INTERNAL_SERVER_ERROR, "Unexpected server error");
         problem.setTitle("Internal server error");
+        return problem;
+    }
+
+    @ExceptionHandler(PriceAlertNotFoundException.class)
+    public ProblemDetail handlePriceAlertNotFound(PriceAlertNotFoundException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, ex.getMessage());
+        problem.setTitle("Price alert not found");
+        return problem;
+    }
+
+    @ExceptionHandler(PriceAlertAlreadyExistsException.class)
+    public ProblemDetail handlePriceAlertAlreadyExists(PriceAlertAlreadyExistsException ex) {
+        ProblemDetail problem = ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
+        problem.setTitle("Price alert already exists");
         return problem;
     }
 
