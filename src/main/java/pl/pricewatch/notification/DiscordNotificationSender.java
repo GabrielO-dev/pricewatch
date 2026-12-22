@@ -10,6 +10,8 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.Duration;
 import java.util.Map;
 
@@ -62,6 +64,10 @@ public class DiscordNotificationSender implements NotificationSender {
                         notification.targetPrice().toPlainString(),
                         notification.currency(),
                         notification.productUrl());
+    }
+
+    private static String formatAmount(BigDecimal amount) {
+        return amount.setScale(2, RoundingMode.HALF_UP).toPlainString();
     }
 
     private static ClientHttpRequestFactory requestFactory(Duration timeout) {
