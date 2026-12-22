@@ -21,3 +21,7 @@ pricewatch:
   price-check:
     enabled: true
     cron: "0 0 */6 * * *"
+  notification:
+    discord:
+      webhook-url: ${DISCORD_WEBHOOK_URL:}
+      timeout: 5s

@@ -29,6 +29,7 @@ Create a `.env` file in the project root (it is git-ignored):
 ORACLE_PASSWORD=your-admin-password
 DB_USERNAME=pricewatch
 DB_PASSWORD=your-app-password
+DISCORD_WEBHOOK_URL=discord-webhook-url-for-price-alerts
 ```
 
 ### Run
