@@ -17,7 +17,7 @@ spring:
 pricewatch:
   scraper:
     timeout: 10s
-    user-agent: "PriceWatch/0.2 (+https://github.com/GabrielO-dev/pricewatch)"
+    user-agent: "PriceWatch/0.3 (+https://github.com/GabrielO-dev/pricewatch)"
   price-check:
     enabled: true
     cron: "0 0 */6 * * *"

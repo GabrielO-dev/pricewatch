@@ -3,6 +3,7 @@ package pl.pricewatch.price;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
+import pl.pricewatch.alert.PriceAlertEvaluator;
 import pl.pricewatch.price.dto.PriceHistoryResponse;
 import pl.pricewatch.product.Product;
 import pl.pricewatch.product.ProductNotFoundException;
@@ -25,17 +26,20 @@ public class PriceCheckService {
     private final PageFetcher pageFetcher;
     private final HtmlPriceExtractor priceExtractor;
     private final Clock clock;
+    private final PriceAlertEvaluator priceAlertEvaluator;
 
     public PriceCheckService(ProductRepository productRepository,
                              PriceHistoryRepository priceHistoryRepository,
                              PageFetcher pageFetcher,
                              HtmlPriceExtractor priceExtractor,
-                             Clock clock) {
+                             Clock clock,
+                             PriceAlertEvaluator priceAlertEvaluator) {
         this.productRepository = productRepository;
         this.priceHistoryRepository = priceHistoryRepository;
         this.pageFetcher = pageFetcher;
         this.priceExtractor = priceExtractor;
         this.clock = clock;
+        this.priceAlertEvaluator = priceAlertEvaluator;
     }
 
     public PriceHistoryResponse checkPrice(Long productId) {
@@ -55,6 +59,8 @@ public class PriceCheckService {
 
         log.info("Price checked for product {} ({}): {} {}",
                 product.getId(), product.getName(), scraped.amount(), scraped.currency());
+
+        priceAlertEvaluator.evaluate(product.getId(), saved.getPrice(), saved.getCurrency());
 
         return PriceHistoryResponse.from(saved);
     }
